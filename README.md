@@ -42,8 +42,8 @@ modern controls, and the optional high-rate mission renderer.
 - **Complete:** M3-A display resolution and settings persistence.
 - **Complete:** M3-B native analog dual-stick controls.
 - **Complete:** M3-C fixed-rate simulation with interpolated mission rendering.
-- **Next:** Validate more main-story cutscene camera paths, prepare a
-  redistributable standalone package, and assess a Switch 1 port.
+- **Next:** Validate more main-story cutscene camera paths and prepare a
+  redistributable standalone package.
 
 ## Controls
 
