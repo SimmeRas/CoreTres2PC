@@ -91,18 +91,30 @@ def imports_from_elf(path):
 
 
 def implemented():
-    """NIDs psprecomp registers, by exact call site — not a loose hex grep,
-    which would count unrelated constants as coverage."""
-    pat = re.compile(r'psp_hle_register\(\s*0x([0-9A-Fa-f]{8})\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"')
+    """NIDs registered by the runtime and the direct boot host.
+
+    Match registration calls rather than a loose hex grep. The interrupt HLE
+    uses a BIND macro for these calls, and boot.c contributes the exit NID at
+    launch time after psp_hle_init().
+    """
+    literal = r"0x([0-9A-Fa-f]{8})[uU]?"
+    pat = re.compile(r'psp_hle_register\(\s*' + literal +
+                     r'\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"')
+    pat_bind = re.compile(r'\bBIND\(\s*' + literal +
+                          r'\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"')
     # A NID whose name is not known is registered without one; it is still
     # implemented, and leaving it out here once understated coverage by two.
-    pat_unnamed = re.compile(r'psp_hle_register_unnamed\(\s*0x([0-9A-Fa-f]{8})\s*,\s*"([^"]+)"')
+    pat_unnamed = re.compile(r'psp_hle_register_unnamed\(\s*' + literal +
+                             r'\s*,\s*"([^"]+)"')
     have = {}
-    for p in glob.glob(os.path.join(ROOT, "tools/psprecomp/src/hle/*.c")):
-        with open(p) as f:
+    paths = glob.glob(os.path.join(ROOT, "tools/psprecomp/src/hle/*.c"))
+    paths.append(os.path.join(ROOT, "tools/psprecomp/src/host/boot.c"))
+    for p in paths:
+        with open(p, encoding="utf-8") as f:
             src = f.read()
-        for nid, lib, name in pat.findall(src):
-            have[int(nid, 16)] = (lib, name)
+        for pattern in (pat, pat_bind):
+            for nid, lib, name in pattern.findall(src):
+                have[int(nid, 16)] = (lib, name)
         for nid, lib in pat_unnamed.findall(src):
             have[int(nid, 16)] = (lib, "<unnamed>")
     return have
@@ -117,7 +129,7 @@ def default_elf():
     module = "ACLR_App"
     profile = os.path.join(ROOT, "scripts", "games", game + ".sh")
     if os.path.exists(profile):
-        with open(profile) as f:
+        with open(profile, encoding="utf-8") as f:
             m = re.search(r'^MODULE="([^"]+)"', f.read(), re.M)
         if m:
             module = m.group(1)
@@ -134,7 +146,7 @@ def main():
 
     print(f"module:   {os.path.basename(elf)}")
     print(f"imports:  {total} functions across {len(need)} libraries")
-    print(f"in psprecomp: {done}/{total} ({100 * done / total:.1f}%)\n")
+    print(f"registered: {done}/{total} ({100 * done / total:.1f}%)\n")
 
     print(f"{'library':<22} {'need':>5} {'have':>5} {'miss':>5}")
     print("-" * 42)
@@ -144,7 +156,7 @@ def main():
     print("-" * 42)
     print(f"{'TOTAL':<22} {total:>5} {done:>5} {total - done:>5}\n")
 
-    print("missing NIDs by library (names unknown — needs a NID table):")
+    print("missing NIDs by library (names unknown; consult a NID table):")
     for lib, nids in sorted(need.items()):
         miss = sorted(nids - have.keys())
         if miss:

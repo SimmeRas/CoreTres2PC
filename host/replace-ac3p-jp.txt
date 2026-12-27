@@ -1,0 +1,35 @@
+# ULJM05492 1.02 host replacements.
+# All addresses below are Japanese 1.02 entries, verified in
+# games/ac3p-jp/generated/ac3p_jp_funcs.c.
+
+# Analog stick -> PSP virtual direction bits.
+001ECF18
+
+# Yaw and pitch integrators.
+00106BEC
+00105074
+
+# The two animation-root walk push assemblers.
+0010D654
+0010E048
+
+# PSP button mapping and per-AC pad copy.
+001ECED8
+00100944
+
+# Walk cadence and chase camera smoothing.
+000DD34C
+0011B4F0
+
+# Adaptive-aspect projection builder.
+001CC580
+
+# FPS_LOOP replacements. The emitter omits this block when FPS_LOOP=0.
+# The JP pacer is the registered VBlank/VCount wait function, not the
+# 001CD1C4 continuation inside psp_func_001CD1B0.
+# FPS_LOOP_BEGIN
+000E0FC0
+001CD268
+00104F9C
+000E08A0
+# FPS_LOOP_END

@@ -9,7 +9,10 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-AR="$ROOT/build/psprecomp/tools/allegrexrecomp/allegrexrecomp"
+BUILD_ROOT="${BUILD_ROOT:-$ROOT/build}"
+EXE_SUFFIX=""
+case "${MSYSTEM:-}" in MINGW*|UCRT*|MSYS*) EXE_SUFFIX=".exe" ;; esac
+AR="$BUILD_ROOT/psprecomp/tools/allegrexrecomp/allegrexrecomp$EXE_SUFFIX"
 
 die()  { printf '\033[31merror:\033[0m %s\n' "$*" >&2; exit 1; }
 info() { printf '\033[36m==>\033[0m %s\n' "$*"; }
@@ -45,7 +48,7 @@ fi
 # Compatibility for older/local scripts; maintained scripts use the array so
 # library paths containing spaces remain individual arguments.
 HOST_LIBS="${HOST_LINK_FLAGS[*]}"
-PSPDECRYPT="$ROOT/tools/pspdecrypt/pspdecrypt"
+PSPDECRYPT="$ROOT/tools/pspdecrypt/pspdecrypt$EXE_SUFFIX"
 
 # Which title. GAME names a profile in scripts/games/<slug>.sh -- the module
 # name, the emit prefix, the disc id to expect and the window title. Unset
@@ -60,11 +63,11 @@ PROFILE="$ROOT/scripts/games/$GAME.sh"
 
 if [ "$GAME" = aclr ]; then
     GAME_DIR="$ROOT/game"
-    BUILD_HOST_BASE="$ROOT/build/host"
+    BUILD_HOST_BASE="$BUILD_ROOT/host"
     REPORTS="$ROOT/reports"
 else
     GAME_DIR="$ROOT/games/$GAME"
-    BUILD_HOST_BASE="$ROOT/build/$GAME/host"
+    BUILD_HOST_BASE="$BUILD_ROOT/$GAME/host"
     REPORTS="$ROOT/reports/$GAME"
 fi
 WORK="$GAME_DIR/extracted"      # decrypted binaries — gitignored
@@ -106,6 +109,11 @@ ELF="$WORK/$MODULE.elf"
 
 find_iso() {
     local iso
+    if [ -n "${ISO_PATH:-}" ]; then
+        [ -f "$ISO_PATH" ] || die "configured ISO does not exist: $ISO_PATH"
+        printf '%s' "$ISO_PATH"
+        return
+    fi
     # -L: a symlink into the directory the dump actually lives in is fine.
     iso="$(find -L "$GAME_DIR" -maxdepth 1 -type f \( -iname '*.iso' -o -iname '*.cso' \) | head -1)"
     [ -n "$iso" ] || die "no .iso/.cso in ${GAME_DIR#"$ROOT"/}/ — supply your own dump of media you own"
