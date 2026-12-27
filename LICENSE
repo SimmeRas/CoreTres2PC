@@ -1,6 +1,7 @@
 MIT License
 
 Copyright (c) 2026 the last-raven contributors
+Copyright (c) 2026 SimmeRas
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -25,9 +26,9 @@ SOFTWARE.
 This license covers the code in this repository only.
 
 It does not cover, and this repository does not contain, any part of Armored
-Core: Last Raven Portable — no game code, assets, or data. Those remain the
-property of their respective rights holders. You supply your own dump of media
-you own.
+Core 3 Portable or Armored Core: Last Raven Portable — no game code, assets,
+or data. Those remain the property of their respective rights holders. You
+supply your own dump of media you own.
 
 Vendored dependencies keep their own licenses:
   tools/psprecomp   MIT       (linked into builds)
