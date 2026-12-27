@@ -108,3 +108,6 @@ host/__test*.txt
 *.ppm
 *.SFO
 *.sfo
+
+# Keep vendored psprecomp boot.c tracked on case-insensitive filesystems
+!tools/psprecomp/src/host/boot.c
