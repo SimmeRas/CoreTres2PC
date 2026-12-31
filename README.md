@@ -305,7 +305,8 @@ writes generated text explicitly as UTF-8, independent of the Windows locale.
 | [stb](https://github.com/nothings/stb) | Image helper source in tools/psprecomp/third_party/stb/ |
 | [FFmpeg](https://ffmpeg.org/) | ATRAC decoder recipe and notices under tools/psprecomp/third_party/ffmpeg/; the Linux recipe fetches its pinned source separately |
 
-The root project license is in LICENSE. Vendored psprecomp retains its own
+The root project license is in LICENSE (see NOTICE for the non-game-asset
+disclaimer and third-party notices). Vendored psprecomp retains its own
 MIT license at tools/psprecomp/LICENSE. The pspdecrypt submodule retains its
 own GPL-3.0 terms. FFmpeg and all other vendored dependencies retain their
 individual notices and licenses.

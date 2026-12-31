@@ -1,0 +1,19 @@
+CoreTres2PC — Legal Notice & Third-Party Licenses
+
+The MIT license in LICENSE covers the code in this repository only.
+
+It does not cover, and this repository does not contain, any part of Armored
+Core 3 Portable or Armored Core: Last Raven Portable — no game code, assets,
+or data. Those remain the property of their respective rights holders. You
+supply your own dump of media you own.
+
+Vendored and submodule dependencies keep their own licenses:
+  tools/psprecomp   MIT       (linked into builds)
+  tools/pspdecrypt  GPL-3.0   (invoked as a separate process only — see README)
+
+The Linux FFmpeg recipe downloads an unmodified, pinned FFmpeg source release
+and builds shared libavcodec/libavutil under LGPL-2.1-or-later; Windows UCRT64
+builds link against the installed MSYS2 FFmpeg packages. These outputs are not
+covered by this MIT license. See tools/psprecomp/third_party/ffmpeg/NOTICE.txt
+and docs/FFMPEG.md; generated dependency bundles include FFmpeg's full license
+and corresponding source.

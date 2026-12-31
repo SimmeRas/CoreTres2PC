@@ -278,9 +278,9 @@ scripts/fps-loop.py 对生成文本显式使用 UTF-8 编码，不依赖 Windows
 | [stb](https://github.com/nothings/stb) | 图像辅助源码位于 tools/psprecomp/third_party/stb/ |
 | [FFmpeg](https://ffmpeg.org/) | ATRAC 解码构建配方和说明位于 tools/psprecomp/third_party/ffmpeg/；Linux 配方单独获取锁定版本的源码 |
 
-根项目协议见 LICENSE。合并进仓库的 psprecomp 保留其 MIT 协议，见
-tools/psprecomp/LICENSE。pspdecrypt 子模块保留自己的 GPL-3.0 条款。FFmpeg
-和其他 vendored 依赖继续适用各自的版权声明和许可证。
+根项目协议见 LICENSE（非游戏资产免责声明与第三方许可说明见 NOTICE）。合并进仓库的
+psprecomp 保留其 MIT 协议，见 tools/psprecomp/LICENSE。pspdecrypt 子模块保留自己
+的 GPL-3.0 条款。FFmpeg 和其他 vendored 依赖继续适用各自的版权声明和许可证。
 
 ## 仓库结构
 
